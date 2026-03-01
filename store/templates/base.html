@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}E-Store | Premium Shopping Experience{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts: Playfair Display for headings, Outfit for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #020617; /* Darker Slate 950 */
+            --accent-color: #4338ca; /* Darker Indigo 700 */
+            --bg-light: #ffffff; 
+            --text-main: #0f172a; /* Darker Slate 900 */
+            --text-muted: #334155; /* Much darker Slate 700 for better visibility */
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --nav-height: 80px;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            letter-spacing: 0; /* Removed negative spacing */
+            font-weight: 400;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color) !important;
+            font-weight: 700;
+        }
+
+        /* Modern Glassmorphism Navbar */
+        .navbar {
+            background: #ffffff !important; /* Solid background for better readability */
+            border-bottom: 2px solid #f1f5f9;
+            height: var(--nav-height);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            color: var(--text-main) !important;
+            font-weight: 600; /* Bolder links */
+            padding: 0.5rem 1.2rem !important;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        .search-bar {
+            background: #f1f5f9;
+            border-radius: 50px;
+            padding: 0.4rem 1.2rem;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .search-bar:focus-within {
+            background: white;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.8;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e293b;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 20px;
+            background: white;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 50px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: #ffffff; /* Explicit white */
+            padding: 80px 0 40px;
+            margin-top: 100px;
+        }
+
+        .footer h5 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1.5rem;
+            color: #ffffff !important;
+            font-weight: 700;
+        }
+
+        .footer p {
+            color: #cbd5e1 !important; /* Light slate for paragraphs */
+            opacity: 1 !important;
+        }
+
+        .footer-link {
+            color: #cbd5e1; /* Light slate for links */
+            text-decoration: none;
+            transition: color 0.2s ease;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .footer-link:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Cart Badge */
+        .cart-badge {
+            background: var(--accent-color);
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50px;
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+
+        /* Alerts */
+        .alert {
+            border-radius: 15px;
+            border: none;
+            box-shadow: var(--card-shadow);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'home' %}">E-STORE.</a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-2"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="mx-auto d-none d-lg-block w-50">
+                    <form action="{% url 'home' %}" method="get">
+                        <div class="search-bar d-flex align-items-center">
+                            <i class="bi bi-search text-muted me-2"></i>
+                            <input type="text" name="search" class="search-input" placeholder="Search for professional services..." value="{{ search_query|default:'' }}">
+                            <button type="submit" class="d-none"></button>
+                        </div>
+                    </form>
+                </div>
+
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Services</a>
+                    </li>
+                    {% if user.is_authenticated %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person me-1"></i> {{ user.username }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg p-3 rounded-4">
+                                <li><a class="dropdown-item rounded-3 mb-1" href="{% url 'my_bookings' %}"><i class="bi bi-calendar-check me-2"></i>My Bookings</a></li>
+                                {% if user.profile.role == 'provider' %}
+                                    <li><a class="dropdown-item rounded-3 mb-1" href="{% url 'provider_dashboard' %}"><i class="bi bi-speedometer2 me-2"></i>Provider Dashboard</a></li>
+                                {% endif %}
+                                <li><hr class="dropdown-divider my-2"></li>
+                                <li>
+                                    <form action="{% url 'logout' %}" method="post">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item rounded-3 text-danger"><i class="bi bi-box-arrow-right me-2"></i>Logout</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold" href="{% url 'login' %}">Sign In</a>
+                        </li>
+                    {% endif %}
+
+                    <li class="nav-item position-relative ms-2">
+                        <a class="nav-link p-2 bg-light rounded-circle shadow-sm" href="{% url 'my_bookings' %}" style="width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-calendar-check fs-5"></i>
+                            {% if booking_count %}
+                                <span class="cart-badge">{{ booking_count }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {% block hero %}{% endblock %}
+
+    <div class="container my-5">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                    <i class="bi {% if message.tags == 'success' %}bi-check-circle{% else %}bi-exclamation-circle{% endif %} me-2"></i>
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <h5 class="fs-3 mb-4">E-STORE.</h5>
+                    <p class="mb-4" style="line-height: 1.8;">Experience the future of shopping with our curated collection of premium electronics and lifestyle products. Quality and elegance, delivered to your doorstep.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-5"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h5>Services</h5>
+                    <a href="#" class="footer-link">Consultation</a>
+                    <a href="#" class="footer-link">Tech Support</a>
+                    <a href="#" class="footer-link">Education</a>
+                    <a href="#" class="footer-link">Maintenance</a>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h5>Company</h5>
+                    <a href="#" class="footer-link">About Us</a>
+                    <a href="#" class="footer-link">Careers</a>
+                    <a href="#" class="footer-link">Store Locator</a>
+                    <a href="#" class="footer-link">Journal</a>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="mb-4">Subscribe to receive updates, access to exclusive deals, and more.</p>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control bg-transparent border-secondary text-white p-2" placeholder="Email address" style="color: white !important;">
+                        <button class="btn btn-outline-light px-4" type="button">Join</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5 mb-4" style="border-color: rgba(255,255,255,0.2);">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <p class="small mb-0">&copy; 2026 E-Store. All rights reserved.</p>
+                <div class="d-flex gap-4">
+                    <a href="#" class="footer-link small mb-0 d-inline">Privacy Policy</a>
+                    <a href="#" class="footer-link small mb-0 d-inline">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

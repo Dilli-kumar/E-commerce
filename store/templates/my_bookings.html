@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}My Bookings | E-Store{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <h2 class="display-6 fw-bold mb-5">Your Upcoming Bookings</h2>
+        
+        {% if bookings %}
+            {% for booking in bookings %}
+                <div class="card mb-4 p-4 shadow-sm rounded-5 border-0 bg-white">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 d-none d-md-block">
+                            <div class="bg-primary-subtle p-3 rounded-5 text-center">
+                                <i class="bi bi-calendar-check text-primary fs-1"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="fw-bold mb-1">{{ booking.service.name }}</h4>
+                            <p class="text-muted small mb-2">By {{ booking.service.provider.username }}</p>
+                            <p class="mb-0 fw-bold"><i class="bi bi-calendar-event me-2"></i>{{ booking.start_time|date:'d M Y, H:i' }}</p>
+                            <p class="mb-0 text-muted small"><i class="bi bi-clock me-2"></i>{{ booking.service.duration_minutes }} mins session</p>
+                        </div>
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                            <span class="badge px-4 py-2 rounded-pill fs-6
+                                {% if booking.status == 'pending' %}bg-warning-subtle text-warning
+                                {% elif booking.status == 'confirmed' %}bg-success-subtle text-success
+                                {% elif booking.status == 'cancelled' %}bg-danger-subtle text-danger
+                                {% else %}bg-secondary-subtle text-secondary{% endif %}">
+                                {{ booking.status|upper }}
+                            </span>
+                            <p class="mb-0 mt-2 fs-4 fw-bold text-primary">₹{{ booking.service.price }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-calendar-x fs-1 opacity-25"></i>
+                <h4 class="fw-bold">No bookings found</h4>
+                <a href="{% url 'home' %}" class="btn btn-primary px-5 py-2 mt-3">Book Your First Service</a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card p-4 rounded-5 border-0 shadow-sm bg-white sticky-top" style="top: 100px;">
+            <h5 class="fw-bold mb-4">Account Summary</h5>
+            <div class="d-flex justify-content-between mb-3">
+                <span class="text-muted">Total Bookings</span>
+                <span class="fw-bold">{{ bookings.count }}</span>
+            </div>
+            <hr>
+            <p class="text-muted small mb-0"><i class="bi bi-shield-check me-2"></i>All bookings are managed with real-time availability logic to prevent double bookings.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-primary-subtle { background-color: rgba(99, 102, 241, 0.1) !important; }
+    .bg-warning-subtle { background-color: rgba(255, 193, 7, 0.1) !important; }
+    .bg-success-subtle { background-color: rgba(25, 135, 84, 0.1) !important; }
+    .bg-danger-subtle { background-color: rgba(220, 53, 69, 0.1) !important; }
+    .bg-secondary-subtle { background-color: rgba(108, 117, 125, 0.1) !important; }
+</style>
+{% endblock %}

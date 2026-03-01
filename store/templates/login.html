@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | E-Store{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-lg-8">
+        <div class="card overflow-hidden">
+            <div class="row g-0">
+                <div class="col-md-5 bg-primary d-none d-md-flex flex-column justify-content-center p-5 text-white">
+                    <h2 class="fw-bold mb-4">Login</h2>
+                    <p class="fs-5 opacity-75">Get access to your Orders, Wishlist and Recommendations</p>
+                    <div class="mt-auto">
+                        <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/login_img_c4a81e.png" alt="Login Image" class="img-fluid">
+                    </div>
+                </div>
+                <div class="col-md-7 p-5 bg-white">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label for="username" class="form-label small text-muted">Enter Username</label>
+                            <input type="text" name="username" class="form-control border-0 border-bottom rounded-0 px-0 focus-none" id="username" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="password" class="form-label small text-muted">Enter Password</label>
+                            <input type="password" name="password" class="form-control border-0 border-bottom rounded-0 px-0 focus-none" id="password" required>
+                        </div>
+                        <p class="small text-muted mb-4">By continuing, you agree to E-Store's <a href="#" class="text-primary text-decoration-none">Terms of Use</a> and <a href="#" class="text-primary text-decoration-none">Privacy Policy</a>.</p>
+                        <button type="submit" class="btn btn-secondary w-100 py-2 fw-bold mb-4" style="background-color: #fb641b; border: none; border-radius: 2px;">
+                            Login
+                        </button>
+                        <div class="text-center">
+                            <a href="{% url 'register' %}" class="text-primary fw-bold text-decoration-none small">New to E-Store? Create an account</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .focus-none:focus {
+        box-shadow: none;
+        border-color: var(--primary-color) !important;
+    }
+</style>
+{% endblock %}

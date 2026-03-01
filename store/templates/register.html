@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | E-Store{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-lg-8">
+        <div class="card overflow-hidden rounded-5 border-0 shadow-lg">
+            <div class="row g-0">
+                <div class="col-md-5 bg-primary d-none d-md-flex flex-column justify-content-center p-5 text-white">
+                    <h2 class="fw-bold mb-4">Join E-Store Services</h2>
+                    <p class="fs-5 opacity-75">Sign up to book professional services or offer your expertise to the world.</p>
+                    <div class="mt-auto">
+                        <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/login_img_c4a81e.png" alt="Login Image" class="img-fluid">
+                    </div>
+                </div>
+                <div class="col-md-7 p-5 bg-white">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label for="username" class="form-label small text-muted fw-bold">Username</label>
+                            <input type="text" name="username" class="form-control border-0 border-bottom rounded-0 px-0 focus-none" id="username" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="form-label small text-muted fw-bold">Email Address</label>
+                            <input type="email" name="email" class="form-control border-0 border-bottom rounded-0 px-0 focus-none" id="email" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small text-muted fw-bold">Register As</label>
+                            <div class="d-flex gap-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="role" id="customerRole" value="customer" checked>
+                                    <label class="form-check-label small fw-bold" for="customerRole">Customer</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="role" id="providerRole" value="provider">
+                                    <label class="form-check-label small fw-bold" for="providerRole">Service Provider</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="password" class="form-label small text-muted fw-bold">Password</label>
+                            <input type="password" name="password" class="form-control border-0 border-bottom rounded-0 px-0 focus-none" id="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold mb-4 shadow-sm">
+                            CREATE ACCOUNT
+                        </button>
+                        <div class="text-center">
+                            <a href="{% url 'login' %}" class="text-primary fw-bold text-decoration-none small">Existing User? Log in</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .focus-none:focus { box-shadow: none; border-color: var(--primary-color) !important; }
+</style>
+{% endblock %}
